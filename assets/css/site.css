@@ -26,3 +26,31 @@
 .numbers-band{background:linear-gradient(110deg,rgba(255,255,255,.055),rgba(255,255,255,.018));}
 @media(max-width:650px){.nav{background:rgba(9,9,9,.91);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom-color:rgba(255,255,255,.14)}.game-card,.featured-project,.audio-card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
 @media(prefers-reduced-transparency:reduce){.site-header,.featured-project,.game-card,.audio-card,.feedback-modal,.command-box{backdrop-filter:none;-webkit-backdrop-filter:none;background:#111}}
+
+/* FIXED GLOBAL BAR + REFINED INTERACTION SYSTEM */
+#siteHeader{height:78px;position:relative;z-index:120}
+.site-header{position:fixed;inset:0 0 auto;z-index:120;height:78px}
+#siteHeader .header-inner{min-height:78px}
+.button,.header-contact,.command-trigger,.menu-toggle,.game-open,.contact-circle,.text-arrow,.feedback-trigger{position:relative;overflow:hidden;isolation:isolate}
+.button{border-radius:2px;min-height:48px;letter-spacing:.015em}
+.button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.16) 48%,transparent 76%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
+.button:hover:after{transform:translateX(130%)}
+.button span{display:inline-block;transition:transform .22s ease}
+.button:hover span{transform:translate(3px,-2px)}
+.button:active,.header-contact:active,.command-trigger:active,.menu-toggle:active,.game-open:active{transform:scale(.97)}
+.button:focus-visible,.header-contact:focus-visible,.command-trigger:focus-visible,.menu-toggle:focus-visible,.game-open:focus-visible,.nav a:focus-visible,.contact-circle:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.button-light{box-shadow:0 5px 20px rgba(255,255,255,.07)}
+.button-light:hover{box-shadow:0 9px 28px rgba(255,255,255,.13)}
+.nav a{border:1px solid transparent;border-radius:2px}
+.nav a:hover{border-color:rgba(255,255,255,.12);transform:translateY(-1px)}
+.header-contact{border-radius:2px}
+.command-trigger,.menu-toggle{border-radius:3px;transition:background .2s,border-color .2s,transform .2s}
+.game-open{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.button-ripple{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:buttonRipple .55s ease-out forwards;pointer-events:none}
+@keyframes buttonRipple{to{transform:scale(1);opacity:0}}
+#backToTop{position:fixed;right:25px;bottom:25px;z-index:110;width:48px;height:48px;border:1px solid rgba(255,255,255,.24);border-radius:50%;display:grid;place-items:center;background:rgba(16,16,16,.72);color:#fff;font-size:20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,border-color .2s,background .2s;cursor:pointer}
+#backToTop.visible{opacity:1;visibility:visible;transform:none}
+#backToTop:hover{background:#fff;color:#080808;border-color:#fff;transform:translateY(-3px)}
+#backToTop:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:650px){#siteHeader{height:66px}.site-header{height:66px}.header-inner{height:66px}.nav{top:66px}#backToTop{right:16px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.button:after,.button-ripple{display:none!important}}
