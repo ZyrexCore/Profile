@@ -30,7 +30,82 @@
     <div class="feedback-overlay" id="feedbackOverlay" aria-hidden="true"><section class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle"><div class="overline">A NOTE TO THE CREATOR</div><h2 id="feedbackTitle">Send feedback.</h2><p>Have a thought, suggestion or bug report? Drop it here.</p><form id="feedbackForm"><label>Discord username<input name="discord" maxlength="100" placeholder="your_discord_username" required></label><label>Roblox username<input name="roblox" maxlength="100" placeholder="your_roblox_username" required></label><label>Your message<textarea name="message" maxlength="2000" required></textarea></label><div class="feedback-actions"><button class="button" type="button" id="feedbackCancel">Cancel</button><button class="button button-dark" type="submit">Send message ↗</button></div></form></section></div>
     <div class="feedback-toast" id="feedbackToast" role="status" aria-live="polite"></div>`;
   }
+
+  function initAmbientUI() {
+    if (document.getElementById("ambientDots")) return;
+    const canvas=document.createElement("canvas");
+    canvas.id="ambientDots";
+    canvas.setAttribute("aria-hidden","true");
+    document.body.prepend(canvas);
+    const ctx=canvas.getContext("2d",{alpha:true});
+    const progress=document.createElement("div");
+    progress.id="scrollProgress";
+    progress.setAttribute("aria-hidden","true");
+    document.body.append(progress);
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarse=window.matchMedia("(pointer: coarse)").matches;
+    let width=0,height=0,dpr=1,points=[],pointer={x:-1000,y:-1000},raf=0;
+    const spacing=28, influence=150;
+    function resize(){
+      dpr=Math.min(window.devicePixelRatio||1,1.5);
+      width=window.innerWidth;height=window.innerHeight;
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      canvas.style.width=width+"px";canvas.style.height=height+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      points=[];
+      for(let y=14;y<height+spacing;y+=spacing)for(let x=14;x<width+spacing;x+=spacing)points.push({x,y});
+      draw();
+    }
+    function draw(){
+      if(!ctx)return;
+      ctx.clearRect(0,0,width,height);
+      const light=document.documentElement.dataset.theme==="light";
+      for(const p of points){
+        const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+        const proximity=coarse||reduce?0:Math.max(0,1-dist/influence);
+        const radius=1.05+proximity*2.1;
+        const alpha=(light ? .16 : .22)+proximity*(light ? .48 : .62);
+        ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+        ctx.fillStyle=light?"rgba(20,20,20,"+alpha+")":"rgba(235,235,235,"+alpha+")";
+        ctx.fill();
+      }
+      raf=0;
+    }
+    function requestDraw(){if(!raf)raf=requestAnimationFrame(draw)}
+    function onPointer(event){
+      pointer.x=event.clientX;pointer.y=event.clientY;
+      document.documentElement.style.setProperty("--pointer-x",pointer.x+"px");
+      document.documentElement.style.setProperty("--pointer-y",pointer.y+"px");
+      requestDraw();
+    }
+    function onScroll(){
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
+    }
+    if(!reduce&&!coarse)window.addEventListener("pointermove",onPointer,{passive:true});
+    window.addEventListener("resize",resize,{passive:true});
+    window.addEventListener("scroll",onScroll,{passive:true});
+    resize();onScroll();
+    const themeObserver=new MutationObserver(requestDraw);
+    themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    if(!reduce&&!coarse){
+      document.addEventListener("pointermove",event=>{
+        const card=event.target.closest(".project-card,.audio-card");
+        if(!card)return;
+        const rect=card.getBoundingClientRect();
+        const px=(event.clientX-rect.left)/rect.width-.5;
+        const py=(event.clientY-rect.top)/rect.height-.5;
+        card.style.transform="perspective(900px) rotateX("+(-py*2.8).toFixed(2)+"deg) rotateY("+(px*3.2).toFixed(2)+"deg) translateY(-4px)";
+      },{passive:true});
+      document.addEventListener("pointerout",event=>{
+        const card=event.target.closest(".project-card,.audio-card");
+        if(card&&!card.contains(event.relatedTarget))card.style.transform="";
+      },{passive:true});
+    }
+  }
+
   function setupShell() {
+    initAmbientUI();
     $("#siteHeader").innerHTML = header();
     $("#siteFooter").innerHTML = footer();
     const themeButton = $("#themeToggle");
