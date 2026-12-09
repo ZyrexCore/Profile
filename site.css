@@ -350,3 +350,46 @@ html[data-theme="light"] .button-dark:hover{background:#444;color:#fff}
  .archive-head h1{font-size:48px}
  .about-inner h2{font-size:40px}
 }
+
+/* ZYREXCORE INTERACTIVE SYSTEM — shared across every page */
+:root{--glow:rgba(255,255,255,.09);--surface-glass:rgba(18,18,18,.78)}
+html[data-theme="light"]{--glow:rgba(0,0,0,.08);--surface-glass:rgba(255,255,255,.78)}
+html{background:var(--paper)}
+body{position:relative;isolation:isolate;min-height:100vh;overflow-x:hidden;background:transparent}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--pointer-x,50%) var(--pointer-y,30%),var(--glow),transparent 68%);opacity:.9}
+#ambientDots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72}
+#scrollProgress{position:fixed;z-index:200;left:0;top:0;height:2px;width:0;background:var(--ink);box-shadow:0 0 12px var(--glow);pointer-events:none}
+.site-header{position:sticky;top:0;z-index:80;background:var(--surface-glass);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+main,.site-footer{position:relative;z-index:1}
+.wordmark-mark{box-shadow:0 0 0 1px var(--line),0 5px 18px #0003;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s}
+.wordmark:hover .wordmark-mark{transform:rotate(-8deg) scale(1.08);border-radius:10px}
+.primary-nav a{position:relative;transition:background .25s,color .25s,transform .25s}
+.primary-nav a:hover{transform:translateY(-2px)}
+.header-contact{border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.header-contact:hover{transform:translateY(-2px)}
+.theme-toggle{border-radius:999px}
+.hero-copy h1{max-width:760px}
+.hero-art-frame,.project-card,.audio-player,.update-notes{box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 5%,transparent)}
+.project-card{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease,border-color .25s,box-shadow .25s}
+.project-card:hover{box-shadow:0 22px 55px #0005}
+.project-image{position:relative}
+.project-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,transparent 55%,rgba(255,255,255,.055));opacity:0;transition:opacity .35s}
+.project-card:hover .project-image:after{opacity:1}
+.button,.small-link,.update-notes-play{position:relative;overflow:hidden}
+.button:after,.small-link:after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transition:transform .55s}
+.button:hover:after,.small-link:hover:after{transform:translateX(110%)}
+.archive-tools{border-bottom:1px solid var(--line);margin-bottom:24px}
+.search-box{transition:border-color .25s,transform .25s}
+.search-box:focus-within{transform:translateY(-2px)}
+.audio-card{padding:22px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--paper2) 72%,transparent);backdrop-filter:blur(8px)}
+.audio-player{border-radius:9px;overflow:hidden}
+.about-strip{position:relative;overflow:hidden}
+.about-strip:before{content:"Z";position:absolute;right:5%;top:-.45em;font-size:clamp(180px,30vw,420px);font-weight:800;line-height:1;color:#ffffff08;pointer-events:none}
+.about-inner{position:relative}
+.site-footer{backdrop-filter:blur(12px)}
+.lightbox,.feedback-overlay{backdrop-filter:blur(16px) saturate(1.2)}
+.feedback-modal{animation:modal-pop .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modal-pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(hover:none),(pointer:coarse){#ambientDots{opacity:.34}.project-card{transform:none!important}}
+@media(max-width:620px){.site-header{backdrop-filter:blur(14px)}.audio-card{padding:14px}.archive-tools{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){#ambientDots{display:none}body:before{display:none}.project-card{transform:none!important}.button:after,.small-link:after{display:none}}
