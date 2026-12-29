@@ -64,7 +64,7 @@
 .cursor-bl{bottom:0;left:0;border-bottom-width:1.7px;border-left-width:1.7px}
 .cursor-br{bottom:0;right:0;border-bottom-width:1.7px;border-right-width:1.7px}
 .cursor-center{position:absolute;left:50%;top:50%;width:6px;height:6px;border:1.5px solid #fff;border-radius:50%;background:#c8bdff;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(190,174,255,.7)}
-.cursor-dot.attached .cursor-bracket{width:14px;height:14px}
+.cursor-dot.attached .cursor-rotator{animation:none}.cursor-dot.attached .cursor-bracket{width:14px;height:14px}
 .cursor-dot.attached .cursor-center{width:10px;height:10px;background:transparent;border-color:#c8bdff}
 .cursor-dot.reduced-motion .cursor-rotator{animation:none}
 @keyframes cursorSpin{to{transform:rotate(360deg)}}
