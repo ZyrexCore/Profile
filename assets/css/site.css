@@ -55,17 +55,17 @@
 @media(max-width:650px){#siteHeader{height:66px}.site-header{height:66px}.header-inner{height:66px}.nav{top:66px}#backToTop{right:16px;bottom:16px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.button:after,.button-ripple{display:none!important}}
 
-/* ROTATING CORNER CURSOR */
-.cursor-dot{width:42px;height:42px;background:transparent;border-radius:0;mix-blend-mode:normal;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out,width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1);animation:cursorOrbit 5s linear infinite}
+/* ROTATING CORNER CURSOR: pointer position and spin are independent */
+.cursor-dot{width:42px;height:42px;background:transparent;border-radius:0;mix-blend-mode:normal;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out,width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1)}
+.cursor-rotator{position:absolute;inset:0;animation:cursorSpin 5s linear infinite;transform-origin:50% 50%}
 .cursor-bracket{position:absolute;width:13px;height:13px;border-color:#c8bdff;border-style:solid;border-width:0;filter:drop-shadow(0 0 5px rgba(171,151,255,.28))}
 .cursor-tl{top:0;left:0;border-top-width:1.7px;border-left-width:1.7px}
 .cursor-tr{top:0;right:0;border-top-width:1.7px;border-right-width:1.7px}
 .cursor-bl{bottom:0;left:0;border-bottom-width:1.7px;border-left-width:1.7px}
 .cursor-br{bottom:0;right:0;border-bottom-width:1.7px;border-right-width:1.7px}
 .cursor-center{position:absolute;left:50%;top:50%;width:6px;height:6px;border:1.5px solid #fff;border-radius:50%;background:#c8bdff;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(190,174,255,.7)}
-.cursor-dot.attached{animation:none}
 .cursor-dot.attached .cursor-bracket{width:14px;height:14px}
 .cursor-dot.attached .cursor-center{width:10px;height:10px;background:transparent;border-color:#c8bdff}
-.cursor-dot.reduced-motion{animation:none}
-@keyframes cursorOrbit{to{rotate:360deg}}
-@media(prefers-reduced-motion:reduce){.cursor-dot{animation:none!important;transition:none!important}}
+.cursor-dot.reduced-motion .cursor-rotator{animation:none}
+@keyframes cursorSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cursor-dot{transition:none!important}.cursor-rotator{animation:none!important}}
