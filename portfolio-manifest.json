@@ -120,54 +120,72 @@
   {
     "type": "gfx",
     "number": 14,
+    "title": "kalashashuddhi",
+    "file": "GFX/kalashashuddhi.png"
+  },
+  {
+    "type": "gfx",
+    "number": 15,
     "title": "KINNI PILI - Front",
     "file": "GFX/KINNI PILI - Front.jpg"
   },
   {
     "type": "gfx",
-    "number": 15,
+    "number": 16,
     "title": "KINNI PILI",
     "file": "GFX/KINNI PILI.jpg"
   },
   {
     "type": "gfx",
-    "number": 16,
+    "number": 17,
     "title": "Manoj Menu Front",
     "file": "GFX/Manoj Menu Front.jpg"
   },
   {
     "type": "gfx",
-    "number": 17,
+    "number": 18,
     "title": "Mudhra",
     "file": "GFX/Mudhra.jpg"
   },
   {
     "type": "gfx",
-    "number": 18,
+    "number": 19,
     "title": "Mudhra2.0",
     "file": "GFX/Mudhra2.0.jpg"
   },
   {
     "type": "gfx",
-    "number": 19,
+    "number": 20,
+    "title": "Nemothsava",
+    "file": "GFX/Nemothsava.png"
+  },
+  {
+    "type": "gfx",
+    "number": 21,
     "title": "Satyanarayan Puja-2",
     "file": "GFX/Satyanarayan Puja-2.jpg"
   },
   {
     "type": "gfx",
-    "number": 20,
+    "number": 22,
     "title": "Satyanarayan Puja",
     "file": "GFX/Satyanarayan Puja.jpg"
   },
   {
     "type": "gfx",
-    "number": 21,
+    "number": 23,
     "title": "Shree Shakti",
     "file": "GFX/Shree Shakti.jpg"
   },
   {
     "type": "gfx",
-    "number": 22,
+    "number": 24,
+    "title": "Shri Swami Kordabbu Daivasthana invitation 2027",
+    "file": "GFX/Shri Swami Kordabbu Daivasthana invitation 2027.jpg"
+  },
+  {
+    "type": "gfx",
+    "number": 25,
     "title": "sPORTS dAY",
     "file": "GFX/sPORTS dAY.png"
   }
